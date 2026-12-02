@@ -1,120 +1,52 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audience Lighting Control</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#090b12;color:white;font-family:Arial,sans-serif}
-header{padding:18px;text-align:center;background:#151a27;font-size:22px;font-weight:bold}
-main{max-width:900px;margin:auto;padding:16px}
-.panel{background:#171c29;padding:18px;border-radius:15px;margin-bottom:16px}
-h2{font-size:17px;color:#aab8d5}
-button{border:0;border-radius:10px;padding:14px;color:white;background:#30394e;font-weight:bold;cursor:pointer}
-button:active{transform:scale(.97)}
-.zones,.colors,.effects{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.colors{grid-template-columns:repeat(4,1fr)}
-.color{height:65px;border:2px solid #ffffff22}
-.red{background:#f22}
-.green{background:#0b5}
-.blue{background:#16f}
-.white{background:white;color:#111}
-.yellow{background:#edc500;color:#111}
-.purple{background:#a0f}
-.cyan{background:#0cc;color:#111}
-.orange{background:#f70}
-input[type=range]{width:100%;accent-color:#00d9ff}
-.blackout{background:#b20b20;width:100%;margin-top:12px}
-#screen{height:65vh;background:#000;border-radius:14px}
-.small{color:#9ba8bf;font-size:12px}
-.hidden{display:none}
-</style>
-</head>
-<body>
-<header>AUDIENCE LIGHTING CONTROL</header>
-<main>
-<section id="admin">
-<div class="panel">
-<h2>ZONE SELECT</h2>
-<div class="zones">
-<button onclick="zone='LEFT';zoneLabel()">LEFT</button>
-<button onclick="zone='CENTER';zoneLabel()">CENTER</button>
-<button onclick="zone='RIGHT';zoneLabel()">RIGHT</button>
-<button onclick="zone='ALL';zoneLabel()">ALL</button>
-</div>
-<p class="small" id="zoneName">Selected: ALL</p>
-</div>
-<div class="panel">
-<h2>COLORS</h2>
-<div class="colors">
-<button class="color red" onclick="setColor('#ff0000')">RED</button>
-<button class="color green" onclick="setColor('#00ff55')">GREEN</button>
-<button class="color blue" onclick="setColor('#0055ff')">BLUE</button>
-<button class="color white" onclick="setColor('#ffffff')">WHITE</button>
-<button class="color yellow" onclick="setColor('#ffff00')">YELLOW</button>
-<button class="color purple" onclick="setColor('#bb00ff')">PURPLE</button>
-<button class="color cyan" onclick="setColor('#00ffff')">CYAN</button>
-<button class="color orange" onclick="setColor('#ff7700')">ORANGE</button>
-</div>
-</div>
-<div class="panel">
-<h2>DIMMER</h2>
-<input type="range" min="0" max="100" value="100" oninput="brightness=this.value;document.getElementById('dim').textContent=this.value+'%'">
-<p id="dim">100%</p>
-</div>
-<div class="panel">
-<h2>FX</h2>
-<div class="effects">
-<button onclick="setFX('RAINBOW')">RAINBOW</button>
-<button onclick="setFX('CHASER')">CHASER</button>
-<button onclick="setFX('PULSE')">PULSE</button>
-</div>
-</div>
-<div class="panel">
-<h2>STROBE / BLACKOUT</h2>
-<button onclick="setFX('STROBE')">STROBE</button>
-<button class="blackout" onclick="setColor('#000000');setFX('OFF')">BLACKOUT</button>
-<p class="small">Strobe is a visual effect. Avoid rapid flashing; photosensitive viewers may be affected.</p>
-</div>
+<section class="panel" style="text-align:center">
+  <h2>SCAN QR CODE</h2>
+  <p class="small">
+    Scan with your phone to open Audience Lighting Control
+  </p>
+
+  <div id="qrcode"
+       style="background:white;
+              padding:15px;
+              display:inline-block;
+              border-radius:12px;
+              min-width:180px;
+              min-height:180px">
+  </div>
+
+  <p style="margin-top:12px">
+    <input
+      id="qrUrl"
+      type="url"
+      placeholder="Paste your public website URL"
+      style="width:100%;padding:12px;border-radius:8px"
+    >
+  </p>
+
+  <button onclick="generateQR()">
+    GENERATE QR CODE
+  </button>
 </section>
-<section class="panel">
-<h2>GUEST SCREEN PREVIEW</h2>
-<div id="screen"></div>
-<p class="small">Zone: <span id="guestZone">ALL</span></p>
-</section>
-</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <script>
-let zone='ALL',brightness=100,effect='OFF';
-let currentColor='#000000';
-function zoneLabel(){
-document.getElementById('zoneName').textContent='Selected: '+zone;
-document.getElementById('guestZone').textContent=zone;
-}
-function render(){
-let screen=document.getElementById('screen');
-screen.style.background=currentColor;
-screen.style.opacity=brightness/100;
-}
-function setColor(c){
-currentColor=c;effect='OFF';render();
-}
-function setFX(f){
-effect=f;
-if(f==='RAINBOW'){
-currentColor='linear-gradient(90deg,red,orange,yellow,green,blue,violet)';
-document.getElementById('screen').style.background=currentColor;
-}else if(f==='CHASER'){
-currentColor='#ffffff';render();
-}else if(f==='PULSE'){
-currentColor='#ffffff';render();
-}else if(f==='STROBE'){
-currentColor='#ffffff';render();
-}else{
-currentColor='#000000';render();
-}
+function generateQR() {
+  const url = document.getElementById('qrUrl').value.trim();
+
+  if (!url || !/^https?:\/\//i.test(url)) {
+    alert('Enter a valid public website URL');
+    return;
+  }
+
+  const container = document.getElementById('qrcode');
+  container.innerHTML = '';
+
+  new QRCode(container, {
+    text: url,
+    width: 180,
+    height: 180,
+    correctLevel: QRCode.CorrectLevel.H
+  });
 }
 </script>
-</body>
-</html>
