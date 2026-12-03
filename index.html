@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Live Light Show</title>
   <style>
-    * { box-sizing: border-box; }
     body, html {
       margin: 0;
       padding: 0;
@@ -31,32 +30,22 @@
     #admin {
       display: none;
       position: fixed;
-      top: 12px;
+      top: 20px;
       left: 50%;
       transform: translateX(-50%);
-      width: 95%;
-      max-width: 520px;
-      background: rgba(18, 18, 18, 0.94);
-      padding: 16px;
+      width: 90%;
+      max-width: 440px;
+      background: rgba(20, 20, 20, 0.94);
+      padding: 20px;
       border-radius: 16px;
       border: 1px solid #444444;
       text-align: center;
       z-index: 100;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-    h3 { margin: 2px 0 8px 0; font-size: 18px; }
-    .sec {
-      font-size: 11px;
-      color: #bbbbbb;
-      margin: 10px 0 4px 0;
-      text-transform: uppercase;
-      letter-spacing: 1px;
     }
     button.ctrl {
-      padding: 11px 13px;
-      margin: 4px;
-      font-size: 14px;
+      padding: 13px 16px;
+      margin: 5px;
+      font-size: 15px;
       border: none;
       border-radius: 8px;
       cursor: pointer;
@@ -69,37 +58,18 @@
   <button id="joinBtn">Πάτα για συμμετοχή</button>
 
   <div id="admin">
-    <h3>🎛️ Κονσόλα FX</h3>
-
-    <div class="sec">Σταθερά Χρώματα</div>
-    <button class="ctrl" style="background:#ff0000;color:#ffffff" onclick="send('solid|#ff0000|0')">Κόκκινο</button>
-    <button class="ctrl" style="background:#0066ff;color:#ffffff" onclick="send('solid|#0066ff|0')">Μπλε</button>
-    <button class="ctrl" style="background:#00ff55;color:#000000" onclick="send('solid|#00ff55|0')">Πράσινο</button>
-    <button class="ctrl" style="background:#ffff00;color:#000000" onclick="send('solid|#ffff00|0')">Κίτρινο</button>
-    <button class="ctrl" style="background:#ff00ff;color:#ffffff" onclick="send('solid|#ff00ff|0')">Μωβ</button>
-    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('solid|#ffffff|0')">Λευκό</button>
-    <button class="ctrl" style="background:#333333;color:#ffffff" onclick="send('solid|#000000|0')">Σβήσιμο</button>
-
-    <div class="sec">Strobe FX</div>
-    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('strobe|#ffffff|75')">⚡ Strobe Λευκό Fast</button>
-    <button class="ctrl" style="background:#e6e6e6;color:#000000" onclick="send('strobe|#ffffff|220')">⚡ Strobe Λευκό Slow</button>
-    <button class="ctrl" style="background:#ff0044;color:#ffffff" onclick="send('strobe|#ff0044|110')">⚡ Strobe Κόκκινο</button>
-    <button class="ctrl" style="background:#0088ff;color:#ffffff" onclick="send('strobe|#0088ff|110')">⚡ Strobe Μπλε</button>
-    <button class="ctrl" style="background:#00ff66;color:#000000" onclick="send('strobe|#00ff66|110')">⚡ Strobe Πράσινο</button>
-    <button class="ctrl" style="background:#ffcc00;color:#000000" onclick="send('strobe|#ffcc00|120')">⚡ Strobe Χρυσό</button>
-    <button class="ctrl" style="background:#cc33ff;color:#ffffff" onclick="send('strobe|#cc33ff|120')">⚡ Strobe Μωβ</button>
-
-    <div class="sec">Rainbow &amp; Άλλα FX</div>
-    <button class="ctrl" style="background:linear-gradient(90deg,red,yellow,lime,cyan,blue,magenta);color:#000000" onclick="send('rainbow|0|180')">🌈 Rainbow Wave</button>
-    <button class="ctrl" style="background:linear-gradient(90deg,magenta,cyan,lime,yellow,red);color:#000000" onclick="send('rainbow|0|85')">🌈 Rainbow Fast</button>
-    <button class="ctrl" style="background:#ff2222;color:#ffffff" onclick="send('chaser|#ff0000|180')">🏃 Chaser Κόκκινο</button>
-    <button class="ctrl" style="background:#0088ff;color:#ffffff" onclick="send('chaser|#0088ff|180')">🏃 Chaser Μπλε</button>
-    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('chaser|#ffffff|140')">🏃 Chaser Λευκό</button>
-    <button class="ctrl" style="background:#00ff88;color:#000000" onclick="send('chaser|#00ff88|180')">🏃 Chaser Πράσινο</button>
-    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('twinkle|#ffffff|130')">✨ Αστεράκια Λευκά</button>
-    <button class="ctrl" style="background:#ff44cc;color:#000000" onclick="send('twinkle|#ff44cc|130')">✨ Αστεράκια Ροζ</button>
-    <button class="ctrl" style="background:#aa00ff;color:#ffffff" onclick="send('pulse|#aa00ff|350')">💓 Παλμός Μωβ</button>
-    <button class="ctrl" style="background:#ff6600;color:#ffffff" onclick="send('police|0|160')">🚨 Κόκκινο / Μπλε</button>
+    <h3 style="margin-top:0">Κονσόλα Ελέγχου</h3>
+    <button class="ctrl" style="background:#ff0000;color:#ffffff" onclick="send('solid|#ff0000')">Κόκκινο</button>
+    <button class="ctrl" style="background:#0066ff;color:#ffffff" onclick="send('solid|#0066ff')">Μπλε</button>
+    <button class="ctrl" style="background:#00ff55;color:#000000" onclick="send('solid|#00ff55')">Πράσινο</button>
+    <button class="ctrl" style="background:#ffff00;color:#000000" onclick="send('solid|#ffff00')">Κίτρινο</button>
+    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('solid|#ffffff')">Λευκό</button>
+    <button class="ctrl" style="background:#333333;color:#ffffff" onclick="send('solid|#000000')">Σβήσιμο</button>
+    <hr style="border-color:#333333;margin:14px 0">
+    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('strobe|#ffffff|85')">⚡ Strobe Λευκό</button>
+    <button class="ctrl" style="background:#ff0055;color:#ffffff" onclick="send('strobe|#ff0055|130')">⚡ Strobe Κόκκινο</button>
+    <button class="ctrl" style="background:#00e5ff;color:#000000" onclick="send('strobe|#00e5ff|130')">⚡ Strobe Μπλε</button>
+    <button class="ctrl" style="background:linear-gradient(90deg,red,yellow,lime,cyan,blue,magenta);color:#000000" onclick="send('rainbow|0|150')">🌈 Rainbow</button>
   </div>
 
   <script>
@@ -107,8 +77,7 @@
     const joinBtn = document.getElementById('joinBtn');
     const admin = document.getElementById('admin');
     let timer = null;
-
-    const colorsRainbow = ['#ff0000', '#ff7700', '#ffff00', '#00ff00', '#00ffff', '#0066ff', '#aa00ff', '#ff00aa'];
+    const rainbow = ['#ff0000', '#ff7700', '#ffff00', '#00ff00', '#00ffff', '#0066ff', '#aa00ff', '#ff00aa'];
 
     if (new URLSearchParams(window.location.search).get('admin') === '1') {
       admin.style.display = 'block';
@@ -140,9 +109,8 @@
         const data = JSON.parse(e.data);
         if (!data.message) return;
 
-        const [mode, color, speed] = String(data.message).trim().split('|');
-        const spd = Number(speed) || 140;
-
+        const [mode, color, speed] = String(data.message).split('|');
+        const spd = Number(speed) || 120;
         clearInterval(timer);
         timer = null;
 
@@ -156,33 +124,10 @@
           }, spd);
         } else if (mode === 'rainbow') {
           let i = 0;
-          document.body.style.backgroundColor = colorsRainbow[0];
+          document.body.style.backgroundColor = rainbow[0];
           timer = setInterval(() => {
-            i = (i + 1) % colorsRainbow.length;
-            document.body.style.backgroundColor = colorsRainbow[i];
-          }, spd);
-        } else if (mode === 'chaser') {
-          let step = 0;
-          timer = setInterval(() => {
-            document.body.style.backgroundColor = (step % 3 === 0) ? color : '#000000';
-            step++;
-          }, spd);
-        } else if (mode === 'twinkle') {
-          timer = setInterval(() => {
-            document.body.style.backgroundColor = (Math.random() > 0.45) ? color : '#000000';
-          }, spd);
-        } else if (mode === 'pulse') {
-          let state = 0;
-          const pulseColors = [color, '#330066', '#6600cc', '#110022'];
-          timer = setInterval(() => {
-            document.body.style.backgroundColor = pulseColors[state % pulseColors.length];
-            state++;
-          }, spd);
-        } else if (mode === 'police') {
-          let p = false;
-          timer = setInterval(() => {
-            document.body.style.backgroundColor = p ? '#ff0000' : '#0066ff';
-            p = !p;
+            i = (i + 1) % rainbow.length;
+            document.body.style.backgroundColor = rainbow[i];
           }, spd);
         }
       } catch (err) {}
