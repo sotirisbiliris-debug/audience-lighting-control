@@ -1,52 +1,124 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Live Light Show</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      color: #ffffff;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    #joinBtn {
+      padding: 20px 36px;
+      font-size: 20px;
+      border: 2px solid #ffffff;
+      background: transparent;
+      color: #ffffff;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+    #admin {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 420px;
+      background: rgba(20, 20, 20, 0.92);
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid #444444;
+      text-align: center;
+      z-index: 100;
+    }
+    button.ctrl {
+      padding: 14px 18px;
+      margin: 6px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
 
-<section class="panel" style="text-align:center">
-  <h2>SCAN QR CODE</h2>
-  <p class="small">
-    Scan with your phone to open Audience Lighting Control
-  </p>
+  <button id="joinBtn">Πάτα για συμμετοχή</button>
 
-  <div id="qrcode"
-       style="background:white;
-              padding:15px;
-              display:inline-block;
-              border-radius:12px;
-              min-width:180px;
-              min-height:180px">
+  <div id="admin">
+    <h3 style="margin-top:0">Κονσόλα Ελέγχου</h3>
+    <button class="ctrl" style="background:#ff0000;color:#ffffff" onclick="send('solid|#ff0000')">Κόκκινο</button>
+    <button class="ctrl" style="background:#0066ff;color:#ffffff" onclick="send('solid|#0066ff')">Μπλε</button>
+    <button class="ctrl" style="background:#00ff55;color:#000000" onclick="send('solid|#00ff55')">Πράσινο</button>
+    <button class="ctrl" style="background:#ffff00;color:#000000" onclick="send('solid|#ffff00')">Κίτρινο</button>
+    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('solid|#ffffff')">Λευκό</button>
+    <button class="ctrl" style="background:#333333;color:#ffffff" onclick="send('solid|#000000')">Σβήσιμο</button>
+    <hr style="border-color:#333333;margin:14px 0">
+    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('strobe|#ffffff|90')">⚡ Strobe Λευκό</button>
+    <button class="ctrl" style="background:#ff0055;color:#ffffff" onclick="send('strobe|#ff0055|140')">⚡ Strobe Κόκκινο</button>
+    <button class="ctrl" style="background:#00e5ff;color:#000000" onclick="send('strobe|#00e5ff|140')">⚡ Strobe Μπλε</button>
   </div>
 
-  <p style="margin-top:12px">
-    <input
-      id="qrUrl"
-      type="url"
-      placeholder="Paste your public website URL"
-      style="width:100%;padding:12px;border-radius:8px"
-    >
-  </p>
+  <script>
+    const TOPIC = 'sotiris_blrs_9482';
+    const joinBtn = document.getElementById('joinBtn');
+    const admin = document.getElementById('admin');
+    let timer = null;
 
-  <button onclick="generateQR()">
-    GENERATE QR CODE
-  </button>
-</section>
+    if (new URLSearchParams(window.location.search).get('admin') === '1') {
+      admin.style.display = 'block';
+      joinBtn.style.display = 'none';
+    }
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    joinBtn.onclick = async () => {
+      joinBtn.style.display = 'none';
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+      try {
+        if ('wakeLock' in navigator) {
+          await navigator.wakeLock.request('screen');
+        }
+      } catch (e) {}
+    };
 
-<script>
-function generateQR() {
-  const url = document.getElementById('qrUrl').value.trim();
+    function send(cmd) {
+      fetch('https://ntfy.sh/' + TOPIC, {
+        method: 'POST',
+        body: cmd
+      });
+    }
 
-  if (!url || !/^https?:\/\//i.test(url)) {
-    alert('Enter a valid public website URL');
-    return;
-  }
+    const events = new EventSource('https://ntfy.sh/' + TOPIC + '/sse');
+    events.onmessage = (e) => {
+      const data = JSON.parse(e.data);
+      if (!data.message) return;
 
-  const container = document.getElementById('qrcode');
-  container.innerHTML = '';
+      const [mode, color, speed] = data.message.split('|');
+      clearInterval(timer);
 
-  new QRCode(container, {
-    text: url,
-    width: 180,
-    height: 180,
-    correctLevel: QRCode.CorrectLevel.H
-  });
-}
-</script>
+      if (mode === 'solid') {
+        document.body.style.backgroundColor = color;
+      } else if (mode === 'strobe') {
+        let on = false;
+        timer = setInterval(() => {
+          document.body.style.backgroundColor = on ? color : '#000000';
+          on = !on;
+        }, Number(speed) || 100);
+      }
+    };
+  </script>
+</body>
+</html>
