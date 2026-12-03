@@ -106,19 +106,9 @@
     const TOPIC = 'sotiris_blrs_9482';
     const joinBtn = document.getElementById('joinBtn');
     const admin = document.getElementById('admin');
-    const myGroup = Math.floor(Math.random() * 4);
     let timer = null;
 
-    const rainbowColors = [
-      '#ff0000',
-      '#ff7700',
-      '#ffff00',
-      '#00ff00',
-      '#00ffff',
-      '#0066ff',
-      '#9900ff',
-      '#ff00aa'
-    ];
+    const colorsRainbow = ['#ff0000', '#ff7700', '#ffff00', '#00ff00', '#00ffff', '#0066ff', '#aa00ff', '#ff00aa'];
 
     if (new URLSearchParams(window.location.search).get('admin') === '1') {
       admin.style.display = 'block';
@@ -150,16 +140,11 @@
         const data = JSON.parse(e.data);
         if (!data.message) return;
 
-        const parts = String(data.message).trim().split('|');
-        const mode = parts[0];
-        const color = parts[1] || '#ffffff';
-        const spd = Number(parts[2]) || 140;
+        const [mode, color, speed] = String(data.message).trim().split('|');
+        const spd = Number(speed) || 140;
 
-        if (timer !== null) {
-          clearInterval(timer);
-          timer = null;
-        }
-        document.body.style.transition = 'none';
+        clearInterval(timer);
+        timer = null;
 
         if (mode === 'solid') {
           document.body.style.backgroundColor = color;
@@ -170,37 +155,34 @@
             on = !on;
           }, spd);
         } else if (mode === 'rainbow') {
-          let idx = myGroup * 2;
-          document.body.style.backgroundColor = rainbowColors[idx % rainbowColors.length];
+          let i = 0;
+          document.body.style.backgroundColor = colorsRainbow[0];
           timer = setInterval(() => {
-            idx = (idx + 1) % rainbowColors.length;
-            document.body.style.backgroundColor = rainbowColors[idx];
+            i = (i + 1) % colorsRainbow.length;
+            document.body.style.backgroundColor = colorsRainbow[i];
           }, spd);
         } else if (mode === 'chaser') {
           let step = 0;
-          document.body.style.backgroundColor = (myGroup === 0) ? color : '#000000';
           timer = setInterval(() => {
-            step = (step + 1) % 4;
-            document.body.style.backgroundColor = (step === myGroup) ? color : '#000000';
+            document.body.style.backgroundColor = (step % 3 === 0) ? color : '#000000';
+            step++;
           }, spd);
         } else if (mode === 'twinkle') {
-          document.body.style.backgroundColor = color;
           timer = setInterval(() => {
-            document.body.style.backgroundColor = (Math.random() < 0.5) ? color : '#000000';
+            document.body.style.backgroundColor = (Math.random() > 0.45) ? color : '#000000';
           }, spd);
         } else if (mode === 'pulse') {
-          let on = true;
-          document.body.style.backgroundColor = color;
+          let state = 0;
+          const pulseColors = [color, '#330066', '#6600cc', '#110022'];
           timer = setInterval(() => {
-            document.body.style.backgroundColor = on ? color : '#220044';
-            on = !on;
+            document.body.style.backgroundColor = pulseColors[state % pulseColors.length];
+            state++;
           }, spd);
         } else if (mode === 'police') {
-          let toggle = (myGroup % 2 === 0);
-          document.body.style.backgroundColor = toggle ? '#ff0000' : '#0066ff';
+          let p = false;
           timer = setInterval(() => {
-            toggle = !toggle;
-            document.body.style.backgroundColor = toggle ? '#ff0000' : '#0066ff';
+            document.body.style.backgroundColor = p ? '#ff0000' : '#0066ff';
+            p = !p;
           }, spd);
         }
       } catch (err) {}
