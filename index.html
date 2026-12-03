@@ -7,27 +7,65 @@
   <style>
     * { box-sizing: border-box; }
     body, html {
-      margin: 0; padding: 0; width: 100%; height: 100%;
-      background: #000000; color: #ffffff; font-family: sans-serif;
-      display: flex; justify-content: center; align-items: center;
-      overflow: hidden; transition: background-color 0.08s linear;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
     }
     #joinBtn {
-      padding: 20px 36px; font-size: 20px; border: 2px solid #ffffff;
-      background: transparent; color: #ffffff; border-radius: 50px; cursor: pointer;
+      padding: 20px 36px;
+      font-size: 20px;
+      border: 2px solid #ffffff;
+      background: transparent;
+      color: #ffffff;
+      border-radius: 50px;
+      cursor: pointer;
     }
     #admin {
-      display: none; position: fixed; top: 15px; left: 50%;
-      transform: translateX(-50%); width: 94%; max-width: 460px;
-      background: rgba(18, 18, 18, 0.94); padding: 16px;
-      border-radius: 16px; border: 1px solid #444; text-align: center;
-      z-index: 100; max-height: 92vh; overflow-y: auto;
+      display: none;
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 94%;
+      max-width: 480px;
+      background: rgba(16, 16, 16, 0.95);
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid #444444;
+      text-align: center;
+      z-index: 100;
+      max-height: 92vh;
+      overflow-y: auto;
     }
-    h3 { margin: 4px 0 10px 0; font-size: 18px; }
-    .sec { font-size: 12px; color: #aaa; margin: 10px 0 4px 0; text-transform: uppercase; letter-spacing: 1px; }
+    h3 { margin: 2px 0 8px 0; font-size: 18px; }
+    .sec {
+      font-size: 11px;
+      color: #bbbbbb;
+      margin: 10px 0 4px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
     button.ctrl {
-      padding: 12px 14px; margin: 4px; font-size: 14px;
-      border: none; border-radius: 8px; cursor: pointer; font-weight: bold;
+      padding: 11px 13px;
+      margin: 4px;
+      font-size: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #aaaaaa;
     }
   </style>
 </head>
@@ -39,37 +77,43 @@
     <h3>🎛️ Κονσόλα FX</h3>
 
     <div class="sec">Σταθερά Χρώματα</div>
-    <button class="ctrl" style="background:#ff0000;color:#fff" onclick="send('solid|#ff0000')">Κόκκινο</button>
-    <button class="ctrl" style="background:#0066ff;color:#fff" onclick="send('solid|#0066ff')">Μπλε</button>
-    <button class="ctrl" style="background:#00ff55;color:#000" onclick="send('solid|#00ff55')">Πράσινο</button>
-    <button class="ctrl" style="background:#ffcc00;color:#000" onclick="send('solid|#ffcc00')">Χρυσό</button>
-    <button class="ctrl" style="background:#ffffff;color:#000" onclick="send('solid|#ffffff')">Λευκό</button>
-    <button class="ctrl" style="background:#333333;color:#fff" onclick="send('solid|#000000')">Blackout</button>
+    <button class="ctrl" style="background:#ff0000;color:#ffffff" onclick="send('solid|#ff0000')">Κόκκινο</button>
+    <button class="ctrl" style="background:#0066ff;color:#ffffff" onclick="send('solid|#0066ff')">Μπλε</button>
+    <button class="ctrl" style="background:#00ff55;color:#000000" onclick="send('solid|#00ff55')">Πράσινο</button>
+    <button class="ctrl" style="background:#ffcc00;color:#000000" onclick="send('solid|#ffcc00')">Χρυσό</button>
+    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('solid|#ffffff')">Λευκό</button>
+    <button class="ctrl" style="background:#2b2b2b;color:#ffffff" onclick="send('solid|#000000')">Blackout</button>
 
-    <div class="sec">Chasers (1-2-3-4 Ομάδες)</div>
-    <button class="ctrl" style="background:#ff2222;color:#fff" onclick="send('chaser|#ff0000|180')">🏃 Chaser Κόκκινο</button>
-    <button class="ctrl" style="background:#0088ff;color:#fff" onclick="send('chaser|#0088ff|180')">🏃 Chaser Μπλε</button>
-    <button class="ctrl" style="background:#ffffff;color:#000" onclick="send('chaser|#ffffff|140')">🏃 Chaser Λευκό Fast</button>
-    <button class="ctrl" style="background:#00ff88;color:#000" onclick="send('chaser|#00ff88|220')">🏃 Chaser Πράσινο</button>
+    <div class="sec">Chasers (Κύμα 4 Ομάδων)</div>
+    <button class="ctrl" style="background:#ff2222;color:#ffffff" onclick="send('chaser|#ff0000|200')">🏃 Chaser Κόκκινο</button>
+    <button class="ctrl" style="background:#0088ff;color:#ffffff" onclick="send('chaser|#0088ff|200')">🏃 Chaser Μπλε</button>
+    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('chaser|#ffffff|150')">🏃 Chaser Λευκό Fast</button>
+    <button class="ctrl" style="background:#00ff88;color:#000000" onclick="send('chaser|#00ff88|220')">🏃 Chaser Πράσινο</button>
 
     <div class="sec">Special FX</div>
-    <button class="ctrl" style="background:#ffaa00;color:#000" onclick="send('twinkle|#ffffff|120')">✨ Αστεράκια Λευκά</button>
-    <button class="ctrl" style="background:#ff00aa;color:#fff" onclick="send('twinkle|#ff00aa|120')">✨ Αστεράκια Ροζ</button>
-    <button class="ctrl" style="background:linear-gradient(90deg,red,yellow,lime,cyan,blue,magenta);color:#000" onclick="send('rainbow|0|150')">🌈 Rainbow</button>
-    <button class="ctrl" style="background:#aa00ff;color:#fff" onclick="send('pulse|#aa00ff|60')">💓 Παλμός Μωβ</button>
+    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('twinkle|#ffffff|130')">✨ Αστεράκια Λευκά</button>
+    <button class="ctrl" style="background:#ff00aa;color:#ffffff" onclick="send('twinkle|#ff00aa|130')">✨ Αστεράκια Ροζ</button>
+    <button class="ctrl" style="background:linear-gradient(90deg,red,yellow,lime,cyan,blue,magenta);color:#000000" onclick="send('rainbow|0|160')">🌈 Rainbow</button>
+    <button class="ctrl" style="background:#aa00ff;color:#ffffff" onclick="send('pulse|#aa00ff|550')">💓 Παλμός Μωβ</button>
+    <button class="ctrl" style="background:#ff6600;color:#ffffff" onclick="send('police|0|180')">🚨 Κόκκινο / Μπλε</button>
 
     <div class="sec">Strobe</div>
-    <button class="ctrl" style="background:#ffffff;color:#000" onclick="send('strobe|#ffffff|80')">⚡ Strobe Fast</button>
-    <button class="ctrl" style="background:#ff0044;color:#fff" onclick="send('strobe|#ff0044|140')">⚡ Strobe Κόκκινο</button>
+    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('strobe|#ffffff|85')">⚡ Strobe Fast</button>
+    <button class="ctrl" style="background:#ff0044;color:#ffffff" onclick="send('strobe|#ff0044|140')">⚡ Strobe Κόκκινο</button>
+
+    <div id="status">Έτοιμο</div>
   </div>
 
   <script>
     const TOPIC = 'sotiris_blrs_9482';
     const joinBtn = document.getElementById('joinBtn');
     const admin = document.getElementById('admin');
-    let timer = null;
+    const statusEl = document.getElementById('status');
 
-    // Κάθε κινητό παίρνει ομάδα 0, 1, 2 ή 3 για να παίζουν chasers!
+    let timer = null;
+    let lastMsgTime = 0;
+
+    // Κάθε συσκευή παίρνει τυχαία ομάδα 0, 1, 2 ή 3
     const myGroup = Math.floor(Math.random() * 4);
 
     if (new URLSearchParams(window.location.search).get('admin') === '1') {
@@ -83,62 +127,104 @@
         document.documentElement.requestFullscreen().catch(() => {});
       }
       try {
-        if ('wakeLock' in navigator) await navigator.wakeLock.request('screen');
+        if ('wakeLock' in navigator) {
+          await navigator.wakeLock.request('screen');
+        }
       } catch (e) {}
     };
 
-    function send(cmd) {
-      fetch('https://ntfy.sh/' + TOPIC, { method: 'POST', body: cmd });
+    function stopAllEffects() {
+      if (timer !== null) {
+        clearInterval(timer);
+        timer = null;
+      }
+      document.body.style.transition = 'none';
     }
 
-    const events = new EventSource('https://ntfy.sh/' + TOPIC + '/sse');
-    events.onmessage = (e) => {
-      const data = JSON.parse(e.data);
-      if (!data.message) return;
+    async function send(cmd) {
+      try {
+        if (statusEl) statusEl.innerText = 'Στέλνω: ' + cmd;
+        await fetch('https://ntfy.sh/' + TOPIC, {
+          method: 'POST',
+          body: cmd
+        });
+        if (statusEl) statusEl.innerText = 'Εστάλη: ' + cmd;
+      } catch (err) {
+        if (statusEl) statusEl.innerText = 'Σφάλμα αποστολής';
+      }
+    }
 
-      const [mode, color, speed] = data.message.split('|');
-      const spd = Number(speed) || 150;
-      clearInterval(timer);
-      document.body.style.transition = 'background-color 0.05s linear';
+    function runEffect(rawMessage) {
+      if (!rawMessage) return;
+
+      const parts = rawMessage.split('|');
+      const mode = parts[0];
+      const color = parts[1] || '#ffffff';
+      const speed = Number(parts[2]) || 150;
+
+      stopAllEffects();
 
       if (mode === 'solid') {
         document.body.style.backgroundColor = color;
-      } 
+      }
       else if (mode === 'strobe') {
         let on = false;
         timer = setInterval(() => {
           document.body.style.backgroundColor = on ? color : '#000000';
           on = !on;
-        }, spd);
-      } 
+        }, speed);
+      }
       else if (mode === 'chaser') {
         let step = 0;
         timer = setInterval(() => {
           document.body.style.backgroundColor = (step % 4 === myGroup) ? color : '#000000';
-          step++;
-        }, spd);
-      } 
+          step = (step + 1) % 4;
+        }, speed);
+      }
       else if (mode === 'twinkle') {
         timer = setInterval(() => {
-          // Μόνο ~20% των κινητών ανάβουν κάθε στιγμή τυχαία
-          document.body.style.backgroundColor = (Math.random() < 0.2) ? color : '#000000';
-        }, spd);
-      } 
+          document.body.style.backgroundColor = (Math.random() < 0.25) ? color : '#000000';
+        }, speed);
+      }
       else if (mode === 'rainbow') {
         let hue = myGroup * 90;
         timer = setInterval(() => {
-          hue = (hue + 15) % 360;
-          document.body.style.backgroundColor = `hsl(${hue}, 100%, 50%)`;
-        }, spd);
-      } 
-      else if (mode === 'pulse') {
-        document.body.style.transition = 'background-color 0.4s ease-in-out';
-        let on = false;
-        timer = setInterval(() => {
-          document.body.style.backgroundColor = on ? color : '#050010';
-          on = !on;
-        }, 500);
+          hue = (hue + 20) % 360;
+          document.body.style.backgroundColor = 'hsl(' + hue + ', 100%, 50%)';
+        }, speed);
       }
+      else if (mode === 'pulse') {
+        document.body.style.transition = 'background-color 0.35s ease-in-out';
+        let on = false;
+        document.body.style.backgroundColor = '#080014';
+        timer = setInterval(() => {
+          document.body.style.backgroundColor = on ? color : '#080014';
+          on = !on;
+        }, speed);
+      }
+      else if (mode === 'police') {
+        let toggle = false;
+        timer = setInterval(() => {
+          if (myGroup % 2 === 0) {
+            document.body.style.backgroundColor = toggle ? '#ff0000' : '#000000';
+          } else {
+            document.body.style.backgroundColor = toggle ? '#000000' : '#0066ff';
+          }
+          toggle = !toggle;
+        }, speed);
+      }
+    }
+
+    const events = new EventSource('https://ntfy.sh/' + TOPIC + '/sse?since=1s');
+    events.onmessage = (e) => {
+      try {
+        const data = JSON.parse(e.data);
+        if (data.event && data.event !== 'message') return;
+        if (!data.message) return;
+        if (data.time && data.time < lastMsgTime) return;
+        if (data.time) lastMsgTime = data.time;
+        runEffect(data.message);
+      } catch (err) {}
     };
   </script>
 </body>
