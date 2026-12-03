@@ -111,9 +111,7 @@
     const statusEl = document.getElementById('status');
 
     let timer = null;
-    let lastMsgTime = 0;
-
-    // Κάθε συσκευή παίρνει τυχαία ομάδα 0, 1, 2 ή 3
+    let lastCmd = '';
     const myGroup = Math.floor(Math.random() * 4);
 
     if (new URLSearchParams(window.location.search).get('admin') === '1') {
@@ -143,10 +141,11 @@
 
     async function send(cmd) {
       try {
+        const payload = cmd + '#' + Date.now();
         if (statusEl) statusEl.innerText = 'Στέλνω: ' + cmd;
         await fetch('https://ntfy.sh/' + TOPIC, {
           method: 'POST',
-          body: cmd
+          body: payload
         });
         if (statusEl) statusEl.innerText = 'Εστάλη: ' + cmd;
       } catch (err) {
@@ -156,8 +155,10 @@
 
     function runEffect(rawMessage) {
       if (!rawMessage) return;
+      const cleanCmd = rawMessage.split('#')[0];
+      if (!cleanCmd) return;
 
-      const parts = rawMessage.split('|');
+      const parts = cleanCmd.split('|');
       const mode = parts[0];
       const color = parts[1] || '#ffffff';
       const speed = Number(parts[2]) || 150;
@@ -196,36 +197,4 @@
       else if (mode === 'pulse') {
         document.body.style.transition = 'background-color 0.35s ease-in-out';
         let on = false;
-        document.body.style.backgroundColor = '#080014';
-        timer = setInterval(() => {
-          document.body.style.backgroundColor = on ? color : '#080014';
-          on = !on;
-        }, speed);
-      }
-      else if (mode === 'police') {
-        let toggle = false;
-        timer = setInterval(() => {
-          if (myGroup % 2 === 0) {
-            document.body.style.backgroundColor = toggle ? '#ff0000' : '#000000';
-          } else {
-            document.body.style.backgroundColor = toggle ? '#000000' : '#0066ff';
-          }
-          toggle = !toggle;
-        }, speed);
-      }
-    }
-
-    const events = new EventSource('https://ntfy.sh/' + TOPIC + '/sse?since=1s');
-    events.onmessage = (e) => {
-      try {
-        const data = JSON.parse(e.data);
-        if (data.event && data.event !== 'message') return;
-        if (!data.message) return;
-        if (data.time && data.time < lastMsgTime) return;
-        if (data.time) lastMsgTime = data.time;
-        runEffect(data.message);
-      } catch (err) {}
-    };
-  </script>
-</body>
-</html>
+        document.body.style.backgroundColor = '#080
