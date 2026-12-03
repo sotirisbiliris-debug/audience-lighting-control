@@ -72,13 +72,13 @@
     <h3>🎛️ Κονσόλα FX</h3>
 
     <div class="sec">Σταθερά Χρώματα</div>
-    <button class="ctrl" style="background:#ff0000;color:#ffffff" onclick="send('solid|#ff0000')">Κόκκινο</button>
-    <button class="ctrl" style="background:#0066ff;color:#ffffff" onclick="send('solid|#0066ff')">Μπλε</button>
-    <button class="ctrl" style="background:#00ff55;color:#000000" onclick="send('solid|#00ff55')">Πράσινο</button>
-    <button class="ctrl" style="background:#ffff00;color:#000000" onclick="send('solid|#ffff00')">Κίτρινο</button>
-    <button class="ctrl" style="background:#ff00ff;color:#ffffff" onclick="send('solid|#ff00ff')">Μωβ</button>
-    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('solid|#ffffff')">Λευκό</button>
-    <button class="ctrl" style="background:#333333;color:#ffffff" onclick="send('solid|#000000')">Σβήσιμο</button>
+    <button class="ctrl" style="background:#ff0000;color:#ffffff" onclick="send('solid|#ff0000|0')">Κόκκινο</button>
+    <button class="ctrl" style="background:#0066ff;color:#ffffff" onclick="send('solid|#0066ff|0')">Μπλε</button>
+    <button class="ctrl" style="background:#00ff55;color:#000000" onclick="send('solid|#00ff55|0')">Πράσινο</button>
+    <button class="ctrl" style="background:#ffff00;color:#000000" onclick="send('solid|#ffff00|0')">Κίτρινο</button>
+    <button class="ctrl" style="background:#ff00ff;color:#ffffff" onclick="send('solid|#ff00ff|0')">Μωβ</button>
+    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('solid|#ffffff|0')">Λευκό</button>
+    <button class="ctrl" style="background:#333333;color:#ffffff" onclick="send('solid|#000000|0')">Σβήσιμο</button>
 
     <div class="sec">Strobe FX</div>
     <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('strobe|#ffffff|75')">⚡ Strobe Λευκό Fast</button>
@@ -90,16 +90,16 @@
     <button class="ctrl" style="background:#cc33ff;color:#ffffff" onclick="send('strobe|#cc33ff|120')">⚡ Strobe Μωβ</button>
 
     <div class="sec">Rainbow &amp; Άλλα FX</div>
-    <button class="ctrl" style="background:linear-gradient(90deg,red,yellow,lime,cyan,blue,magenta);color:#000000" onclick="send('rainbow|0|140')">🌈 Rainbow Wave</button>
-    <button class="ctrl" style="background:linear-gradient(90deg,magenta,cyan,lime,yellow,red);color:#000000" onclick="send('rainbow|0|75')">🌈 Rainbow Fast</button>
+    <button class="ctrl" style="background:linear-gradient(90deg,red,yellow,lime,cyan,blue,magenta);color:#000000" onclick="send('rainbow|0|180')">🌈 Rainbow Wave</button>
+    <button class="ctrl" style="background:linear-gradient(90deg,magenta,cyan,lime,yellow,red);color:#000000" onclick="send('rainbow|0|85')">🌈 Rainbow Fast</button>
     <button class="ctrl" style="background:#ff2222;color:#ffffff" onclick="send('chaser|#ff0000|180')">🏃 Chaser Κόκκινο</button>
     <button class="ctrl" style="background:#0088ff;color:#ffffff" onclick="send('chaser|#0088ff|180')">🏃 Chaser Μπλε</button>
     <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('chaser|#ffffff|140')">🏃 Chaser Λευκό</button>
     <button class="ctrl" style="background:#00ff88;color:#000000" onclick="send('chaser|#00ff88|180')">🏃 Chaser Πράσινο</button>
-    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('twinkle|#ffffff|120')">✨ Αστεράκια Λευκά</button>
-    <button class="ctrl" style="background:#ff44cc;color:#000000" onclick="send('twinkle|#ff44cc|120')">✨ Αστεράκια Ροζ</button>
-    <button class="ctrl" style="background:#aa00ff;color:#ffffff" onclick="send('pulse|#aa00ff|450')">💓 Παλμός Μωβ</button>
-    <button class="ctrl" style="background:#ff6600;color:#ffffff" onclick="send('police|0|150')">🚨 Κόκκινο / Μπλε</button>
+    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('twinkle|#ffffff|130')">✨ Αστεράκια Λευκά</button>
+    <button class="ctrl" style="background:#ff44cc;color:#000000" onclick="send('twinkle|#ff44cc|130')">✨ Αστεράκια Ροζ</button>
+    <button class="ctrl" style="background:#aa00ff;color:#ffffff" onclick="send('pulse|#aa00ff|350')">💓 Παλμός Μωβ</button>
+    <button class="ctrl" style="background:#ff6600;color:#ffffff" onclick="send('police|0|160')">🚨 Κόκκινο / Μπλε</button>
   </div>
 
   <script>
@@ -108,6 +108,17 @@
     const admin = document.getElementById('admin');
     const myGroup = Math.floor(Math.random() * 4);
     let timer = null;
+
+    const rainbowColors = [
+      '#ff0000',
+      '#ff7700',
+      '#ffff00',
+      '#00ff00',
+      '#00ffff',
+      '#0066ff',
+      '#9900ff',
+      '#ff00aa'
+    ];
 
     if (new URLSearchParams(window.location.search).get('admin') === '1') {
       admin.style.display = 'block';
@@ -135,57 +146,64 @@
 
     const events = new EventSource('https://ntfy.sh/' + TOPIC + '/sse');
     events.onmessage = (e) => {
-      const data = JSON.parse(e.data);
-      if (!data.message) return;
+      try {
+        const data = JSON.parse(e.data);
+        if (!data.message) return;
 
-      const [mode, color, speed] = data.message.split('|');
-      const spd = Number(speed) || 120;
-      clearInterval(timer);
-      document.body.style.transition = 'none';
+        const parts = String(data.message).trim().split('|');
+        const mode = parts[0];
+        const color = parts[1] || '#ffffff';
+        const spd = Number(parts[2]) || 140;
 
-      if (mode === 'solid') {
-        document.body.style.backgroundColor = color;
-      } else if (mode === 'strobe') {
-        let on = false;
-        timer = setInterval(() => {
-          document.body.style.backgroundColor = on ? color : '#000000';
-          on = !on;
-        }, spd);
-      } else if (mode === 'rainbow') {
-        let hue = myGroup * 90;
-        timer = setInterval(() => {
-          hue = (hue + 24) % 360;
-          document.body.style.backgroundColor = 'hsl(' + hue + ', 100%, 50%)';
-        }, spd);
-      } else if (mode === 'chaser') {
-        let step = 0;
-        timer = setInterval(() => {
-          document.body.style.backgroundColor = (step % 4 === myGroup) ? color : '#000000';
-          step = (step + 1) % 4;
-        }, spd);
-      } else if (mode === 'twinkle') {
-        timer = setInterval(() => {
-          document.body.style.backgroundColor = (Math.random() < 0.25) ? color : '#000000';
-        }, spd);
-      } else if (mode === 'pulse') {
-        document.body.style.transition = 'background-color 0.3s ease-in-out';
-        let on = false;
-        document.body.style.backgroundColor = '#080014';
-        timer = setInterval(() => {
-          document.body.style.backgroundColor = on ? color : '#080014';
-          on = !on;
-        }, spd);
-      } else if (mode === 'police') {
-        let toggle = false;
-        timer = setInterval(() => {
-          if (myGroup % 2 === 0) {
-            document.body.style.backgroundColor = toggle ? '#ff0000' : '#000000';
-          } else {
-            document.body.style.backgroundColor = toggle ? '#000000' : '#0066ff';
-          }
-          toggle = !toggle;
-        }, spd);
-      }
+        if (timer !== null) {
+          clearInterval(timer);
+          timer = null;
+        }
+        document.body.style.transition = 'none';
+
+        if (mode === 'solid') {
+          document.body.style.backgroundColor = color;
+        } else if (mode === 'strobe') {
+          let on = false;
+          timer = setInterval(() => {
+            document.body.style.backgroundColor = on ? color : '#000000';
+            on = !on;
+          }, spd);
+        } else if (mode === 'rainbow') {
+          let idx = myGroup * 2;
+          document.body.style.backgroundColor = rainbowColors[idx % rainbowColors.length];
+          timer = setInterval(() => {
+            idx = (idx + 1) % rainbowColors.length;
+            document.body.style.backgroundColor = rainbowColors[idx];
+          }, spd);
+        } else if (mode === 'chaser') {
+          let step = 0;
+          document.body.style.backgroundColor = (myGroup === 0) ? color : '#000000';
+          timer = setInterval(() => {
+            step = (step + 1) % 4;
+            document.body.style.backgroundColor = (step === myGroup) ? color : '#000000';
+          }, spd);
+        } else if (mode === 'twinkle') {
+          document.body.style.backgroundColor = color;
+          timer = setInterval(() => {
+            document.body.style.backgroundColor = (Math.random() < 0.5) ? color : '#000000';
+          }, spd);
+        } else if (mode === 'pulse') {
+          let on = true;
+          document.body.style.backgroundColor = color;
+          timer = setInterval(() => {
+            document.body.style.backgroundColor = on ? color : '#220044';
+            on = !on;
+          }, spd);
+        } else if (mode === 'police') {
+          let toggle = (myGroup % 2 === 0);
+          document.body.style.backgroundColor = toggle ? '#ff0000' : '#0066ff';
+          timer = setInterval(() => {
+            toggle = !toggle;
+            document.body.style.backgroundColor = toggle ? '#ff0000' : '#0066ff';
+          }, spd);
+        }
+      } catch (err) {}
     };
   </script>
 </body>
