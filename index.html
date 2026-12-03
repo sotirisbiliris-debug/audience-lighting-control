@@ -5,51 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Live Light Show</title>
   <style>
+    * { box-sizing: border-box; }
     body, html {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background: #000000;
-      color: #ffffff;
-      font-family: sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: #000000; color: #ffffff; font-family: sans-serif;
+      display: flex; justify-content: center; align-items: center;
+      overflow: hidden; transition: background-color 0.08s linear;
     }
     #joinBtn {
-      padding: 20px 36px;
-      font-size: 20px;
-      border: 2px solid #ffffff;
-      background: transparent;
-      color: #ffffff;
-      border-radius: 50px;
-      cursor: pointer;
+      padding: 20px 36px; font-size: 20px; border: 2px solid #ffffff;
+      background: transparent; color: #ffffff; border-radius: 50px; cursor: pointer;
     }
     #admin {
-      display: none;
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 90%;
-      max-width: 420px;
-      background: rgba(20, 20, 20, 0.92);
-      padding: 20px;
-      border-radius: 16px;
-      border: 1px solid #444444;
-      text-align: center;
-      z-index: 100;
+      display: none; position: fixed; top: 15px; left: 50%;
+      transform: translateX(-50%); width: 94%; max-width: 460px;
+      background: rgba(18, 18, 18, 0.94); padding: 16px;
+      border-radius: 16px; border: 1px solid #444; text-align: center;
+      z-index: 100; max-height: 92vh; overflow-y: auto;
     }
+    h3 { margin: 4px 0 10px 0; font-size: 18px; }
+    .sec { font-size: 12px; color: #aaa; margin: 10px 0 4px 0; text-transform: uppercase; letter-spacing: 1px; }
     button.ctrl {
-      padding: 14px 18px;
-      margin: 6px;
-      font-size: 16px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
+      padding: 12px 14px; margin: 4px; font-size: 14px;
+      border: none; border-radius: 8px; cursor: pointer; font-weight: bold;
     }
   </style>
 </head>
@@ -58,17 +36,31 @@
   <button id="joinBtn">Πάτα για συμμετοχή</button>
 
   <div id="admin">
-    <h3 style="margin-top:0">Κονσόλα Ελέγχου</h3>
-    <button class="ctrl" style="background:#ff0000;color:#ffffff" onclick="send('solid|#ff0000')">Κόκκινο</button>
-    <button class="ctrl" style="background:#0066ff;color:#ffffff" onclick="send('solid|#0066ff')">Μπλε</button>
-    <button class="ctrl" style="background:#00ff55;color:#000000" onclick="send('solid|#00ff55')">Πράσινο</button>
-    <button class="ctrl" style="background:#ffff00;color:#000000" onclick="send('solid|#ffff00')">Κίτρινο</button>
-    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('solid|#ffffff')">Λευκό</button>
-    <button class="ctrl" style="background:#333333;color:#ffffff" onclick="send('solid|#000000')">Σβήσιμο</button>
-    <hr style="border-color:#333333;margin:14px 0">
-    <button class="ctrl" style="background:#ffffff;color:#000000" onclick="send('strobe|#ffffff|90')">⚡ Strobe Λευκό</button>
-    <button class="ctrl" style="background:#ff0055;color:#ffffff" onclick="send('strobe|#ff0055|140')">⚡ Strobe Κόκκινο</button>
-    <button class="ctrl" style="background:#00e5ff;color:#000000" onclick="send('strobe|#00e5ff|140')">⚡ Strobe Μπλε</button>
+    <h3>🎛️ Κονσόλα FX</h3>
+
+    <div class="sec">Σταθερά Χρώματα</div>
+    <button class="ctrl" style="background:#ff0000;color:#fff" onclick="send('solid|#ff0000')">Κόκκινο</button>
+    <button class="ctrl" style="background:#0066ff;color:#fff" onclick="send('solid|#0066ff')">Μπλε</button>
+    <button class="ctrl" style="background:#00ff55;color:#000" onclick="send('solid|#00ff55')">Πράσινο</button>
+    <button class="ctrl" style="background:#ffcc00;color:#000" onclick="send('solid|#ffcc00')">Χρυσό</button>
+    <button class="ctrl" style="background:#ffffff;color:#000" onclick="send('solid|#ffffff')">Λευκό</button>
+    <button class="ctrl" style="background:#333333;color:#fff" onclick="send('solid|#000000')">Blackout</button>
+
+    <div class="sec">Chasers (1-2-3-4 Ομάδες)</div>
+    <button class="ctrl" style="background:#ff2222;color:#fff" onclick="send('chaser|#ff0000|180')">🏃 Chaser Κόκκινο</button>
+    <button class="ctrl" style="background:#0088ff;color:#fff" onclick="send('chaser|#0088ff|180')">🏃 Chaser Μπλε</button>
+    <button class="ctrl" style="background:#ffffff;color:#000" onclick="send('chaser|#ffffff|140')">🏃 Chaser Λευκό Fast</button>
+    <button class="ctrl" style="background:#00ff88;color:#000" onclick="send('chaser|#00ff88|220')">🏃 Chaser Πράσινο</button>
+
+    <div class="sec">Special FX</div>
+    <button class="ctrl" style="background:#ffaa00;color:#000" onclick="send('twinkle|#ffffff|120')">✨ Αστεράκια Λευκά</button>
+    <button class="ctrl" style="background:#ff00aa;color:#fff" onclick="send('twinkle|#ff00aa|120')">✨ Αστεράκια Ροζ</button>
+    <button class="ctrl" style="background:linear-gradient(90deg,red,yellow,lime,cyan,blue,magenta);color:#000" onclick="send('rainbow|0|150')">🌈 Rainbow</button>
+    <button class="ctrl" style="background:#aa00ff;color:#fff" onclick="send('pulse|#aa00ff|60')">💓 Παλμός Μωβ</button>
+
+    <div class="sec">Strobe</div>
+    <button class="ctrl" style="background:#ffffff;color:#000" onclick="send('strobe|#ffffff|80')">⚡ Strobe Fast</button>
+    <button class="ctrl" style="background:#ff0044;color:#fff" onclick="send('strobe|#ff0044|140')">⚡ Strobe Κόκκινο</button>
   </div>
 
   <script>
@@ -76,6 +68,9 @@
     const joinBtn = document.getElementById('joinBtn');
     const admin = document.getElementById('admin');
     let timer = null;
+
+    // Κάθε κινητό παίρνει ομάδα 0, 1, 2 ή 3 για να παίζουν chasers!
+    const myGroup = Math.floor(Math.random() * 4);
 
     if (new URLSearchParams(window.location.search).get('admin') === '1') {
       admin.style.display = 'block';
@@ -88,17 +83,12 @@
         document.documentElement.requestFullscreen().catch(() => {});
       }
       try {
-        if ('wakeLock' in navigator) {
-          await navigator.wakeLock.request('screen');
-        }
+        if ('wakeLock' in navigator) await navigator.wakeLock.request('screen');
       } catch (e) {}
     };
 
     function send(cmd) {
-      fetch('https://ntfy.sh/' + TOPIC, {
-        method: 'POST',
-        body: cmd
-      });
+      fetch('https://ntfy.sh/' + TOPIC, { method: 'POST', body: cmd });
     }
 
     const events = new EventSource('https://ntfy.sh/' + TOPIC + '/sse');
@@ -107,16 +97,47 @@
       if (!data.message) return;
 
       const [mode, color, speed] = data.message.split('|');
+      const spd = Number(speed) || 150;
       clearInterval(timer);
+      document.body.style.transition = 'background-color 0.05s linear';
 
       if (mode === 'solid') {
         document.body.style.backgroundColor = color;
-      } else if (mode === 'strobe') {
+      } 
+      else if (mode === 'strobe') {
         let on = false;
         timer = setInterval(() => {
           document.body.style.backgroundColor = on ? color : '#000000';
           on = !on;
-        }, Number(speed) || 100);
+        }, spd);
+      } 
+      else if (mode === 'chaser') {
+        let step = 0;
+        timer = setInterval(() => {
+          document.body.style.backgroundColor = (step % 4 === myGroup) ? color : '#000000';
+          step++;
+        }, spd);
+      } 
+      else if (mode === 'twinkle') {
+        timer = setInterval(() => {
+          // Μόνο ~20% των κινητών ανάβουν κάθε στιγμή τυχαία
+          document.body.style.backgroundColor = (Math.random() < 0.2) ? color : '#000000';
+        }, spd);
+      } 
+      else if (mode === 'rainbow') {
+        let hue = myGroup * 90;
+        timer = setInterval(() => {
+          hue = (hue + 15) % 360;
+          document.body.style.backgroundColor = `hsl(${hue}, 100%, 50%)`;
+        }, spd);
+      } 
+      else if (mode === 'pulse') {
+        document.body.style.transition = 'background-color 0.4s ease-in-out';
+        let on = false;
+        timer = setInterval(() => {
+          document.body.style.backgroundColor = on ? color : '#050010';
+          on = !on;
+        }, 500);
       }
     };
   </script>
